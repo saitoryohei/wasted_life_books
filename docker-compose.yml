@@ -1,0 +1,10 @@
+services:
+  web:
+    # 今回は Apache ではなく、より高速でモダンな "Nginx" を使います
+    image: nginx:alpine
+    container_name: my-web-server
+    ports:
+      - "8080:80"
+    volumes:
+      # 【重要】今のフォルダ(.)を、コンテナ内の公開フォルダにリンクさせる
+      - ./:/usr/share/nginx/html
